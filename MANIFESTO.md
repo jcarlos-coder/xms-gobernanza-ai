@@ -72,9 +72,12 @@ team works, not how one repo is built), so a project-local doc (`context.md`,
 `roadmap.md`) cannot be its fallback — those are scoped to one repo. The only
 thing portable across every runtime, with zero infrastructure dependency, is
 a flat file: a self-written, dated, append-only ledger, no MCP server
-involved. (If your tooling also keeps a personal tone/preference ledger of
-its own, the same pattern applies there — kept in a separate file, since the
-two update on different triggers and serve different readers.)
+involved. This kit's own optional `PERSONA.md` layer (see README, "Persona")
+already proves the pattern works in production for conversational voice —
+the same self-written, dated, append-only mechanism, just applied to tone
+instead of technical process feedback. `FEEDBACK-LEDGER.md` is kept as a
+separate file rather than merged into `PERSONA.md`, since the two update on
+different triggers and serve different readers.
 
 ## For future maintainers (human or AI)
 
