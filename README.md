@@ -145,18 +145,20 @@ and [`INSTALL.md`](./INSTALL.md) § 2.
 ## Our own rules — `development-rules.md`
 
 Everything above is infrastructure; this file is the behavior layer on top
-of it. 14 rules, always loaded into every session automatically (not
+of it. 15 rules, always loaded into every session automatically (not
 something anyone has to remember to invoke), covering: thinking before
 building, closing out over-engineering, when debt is allowed and how it gets
 recorded, keeping docs honest, verifying sources instead of trusting
 training-data memory, confronting research before coding instead of trusting
-it blindly, diagnosing root cause instead of patching blind twice, and a hard
+it blindly, diagnosing root cause instead of patching blind twice, a hard
 boundary on what the AI can touch without a human's explicit, per-change
-approval.
+approval, and a canonical-language policy for artifacts.
 
-Every one of these 14 rules was tested before being accepted — read cold, in
+The first 14 of these were tested before being accepted — read cold, in
 isolation, by two different models (a smaller and a larger one), against
 concrete test cases, specifically to catch rules that sound right but get
-misread in practice. See [`MANIFESTO.md`](./MANIFESTO.md) for the full
+misread in practice. Rule 15 was promoted later from real use in a machine
+implementation rather than cold-read first; it has not yet had that same
+validation pass. See [`MANIFESTO.md`](./MANIFESTO.md) for the full
 design rationale, and [`INSTALL.md`](./INSTALL.md) to wire this into a
 project.
