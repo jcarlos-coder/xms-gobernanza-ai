@@ -4,11 +4,23 @@ Repository: [github.com/jcarlos-coder/xms-gobernanza-ai](https://github.com/jcar
 
 What this repo is: a working set of tools and rules for AI-assisted
 development that replaces improvisation with a system — and the 14 rules in
-[`development-rules.md`](./development-rules.md) that tie them together.
+[`development-rules.md`](./templates/development-rules.md) that tie them
+together.
 
-Every file in this repo is a **template** — nothing here is a live file.
-The live system instantiates these templates on each machine, and live
-content never flows back into the repo.
+This repo ships two different kinds of content, and they follow different
+rules:
+
+- **`templates/`** — nothing in this folder is a live file. Each one is
+  instantiated on a machine's own governance implementation
+  (`~/.config/shared-agent-rules/` in this setup); live content never flows
+  back into the repo. This is the "one copy per machine, pulled not edited"
+  model `INSTALL.md` describes.
+- **`installer/`** — the one piece of actual tooling in this repo: real
+  TypeScript/Node source, with its own dependencies and tests, that runs
+  directly from a clone via `npx`. It is not a template, nothing
+  "instantiates" it elsewhere, and it is versioned here because it's the
+  mechanism that wires the templates above into each supported harness. See
+  [`installer/README.md`](./installer/README.md).
 
 ## Vibe coding vs. structured development
 
@@ -110,6 +122,17 @@ edits always win. This repo publishes only the placeholder
 (`persona/PERSONA.template.md`); the working skill and the live voice file
 live in the machine's governance implementation, wired into each runtime
 with one symlink. See [`INSTALL.md`](./INSTALL.md) § 5.
+
+### Delivery tool (`installer/`)
+The one piece of real software in this repo (TypeScript/Node, run via
+`npx`, no global install or build step) — not a template like everything
+under `templates/`.
+**What it contributes:** wires the templates above into each supported
+harness (Claude Code, OpenCode, Codex, Pi), checks real wired/drifted
+status instead of trusting docs, and replaces the old hand-maintained
+per-harness sync steps.
+**Get it:** already in this repo — see [`installer/README.md`](./installer/README.md)
+and [`INSTALL.md`](./INSTALL.md) § 2.
 
 ## Our own rules — `development-rules.md`
 

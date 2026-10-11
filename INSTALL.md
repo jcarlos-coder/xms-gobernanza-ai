@@ -80,13 +80,13 @@ see the task file for what's already been scoped for a future pass
 - On a repo missing basic docs, the agent bootstraps `AGENTS.md`, `README.md`,
   `.gitignore`, and a `docs/` set from the templates in this kit (rule 8) —
   nothing to run by hand.
-- `e2e-evidence.md` and `MANIFESTO.md` are reference material the agent reads
-  on demand (when it actually runs E2E tests, or if it needs the full
-  rationale behind a rule) — you don't need to read them to start, but they're
-  there if a rule's "why" isn't obvious.
-- `FEEDBACK-LEDGER.md` fills in on its own over time, as a plain-text record
-  of corrections the team gives the agent that are worth remembering across
-  every project, not just one.
+- `templates/e2e-evidence.md` and `MANIFESTO.md` are reference material the
+  agent reads on demand (when it actually runs E2E tests, or if it needs the
+  full rationale behind a rule) — you don't need to read them to start, but
+  they're there if a rule's "why" isn't obvious.
+- `templates/FEEDBACK-LEDGER.md` fills in on its own over time, as a
+  plain-text record of corrections the team gives the agent that are worth
+  remembering across every project, not just one.
 
 ## 4. Updating
 
