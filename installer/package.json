@@ -1,0 +1,28 @@
+{
+  "name": "dev-governance-kit-installer",
+  "version": "1.0.0",
+  "description": "Multi-harness delivery tool for the dev-governance-kit rule kits (Claude Code, OpenCode, Codex, Pi).",
+  "type": "module",
+  "bin": {
+    "dev-governance-kit-installer": "./bin.js"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@clack/prompts": "1.8.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "tsx": "4.23.15",
+    "@types/node": "26.6.5"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

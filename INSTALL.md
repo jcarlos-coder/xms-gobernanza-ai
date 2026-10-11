@@ -17,27 +17,63 @@ One copy per machine is enough — every project on that machine points to the
 same files. Don't copy it into individual project repos; that's how fourteen
 slightly-different versions of the same rule happen.
 
-## 2. Point your AI tool's always-on config at it
+## 2. Run the installer
 
-Add **one line** to whichever file your tool loads at the start of every
-session:
+**Prerequisite: Node.** The installer is TypeScript/Node, run via `npx` —
+no global install, no build step. This is a smaller ask than it may sound:
+of the harnesses this kit currently targets, **OpenCode and Pi are
+themselves Node packages**, and **Codex's standard npm install path ships a
+Node shim around its native binary** — if you have any of those three, you
+already have Node. The one exception is **Claude Code on its own**
+(installed via its own standalone `curl | bash` script, no Node involved) —
+if that is the *only* harness you use, installing Node is a genuinely new
+step, but a mainstream one (far lighter than, say, a Go toolchain).
 
-- **Claude Code** (`~/.claude/CLAUDE.md`):
-  ```
-  @~/dev-governance-kit/development-rules.md
-  ```
-- **OpenCode** (`~/.config/opencode/opencode.json`, top-level `instructions`
-  field):
-  ```json
-  "instructions": ["~/dev-governance-kit/development-rules.md"]
-  ```
-- **Any other tool** that supports an always-on project/user instructions
-  file: point it at the same path the same way. If your tool only supports
-  pasting content inline (no file include), paste the contents of
-  `development-rules.md` directly — just re-paste it after every update
-  instead of relying on the include.
+```
+npx ~/dev-governance-kit/installer
+```
 
-That's the whole install. No build step, no dependencies.
+This opens an interactive status + selection screen: it detects which
+harnesses are present on your machine, shows what's already wired, already
+drifted, or not wired at all, and lets you pick what to apply. Nothing is
+written until you confirm.
+
+For scripting (no prompts):
+
+```
+npx ~/dev-governance-kit/installer --status            # report only
+npx ~/dev-governance-kit/installer --apply --yes        # apply everything actionable
+```
+
+By default it reads `~/.config/shared-agent-rules/delivery.yaml` — copy
+`installer/delivery.yaml` there to start (it's a template with portable
+`~` paths, same convention as the rest of this kit), or pass
+`--config=<path>` to point elsewhere.
+
+### What it replaces
+
+Previously-documented per-harness manual steps (editing `opencode.json`'s
+`instructions` field by hand, pasting content inline, etc.) are superseded
+by this tool. One of those old instructions was actually wrong in practice
+— OpenCode's `instructions` field is parsed but not yet wired to anything
+in the current major version, confirmed against OpenCode's own
+version-pinned docs and an empirical test, not assumed — which is exactly
+the kind of drift a single installer existing to check real status (not
+just docs) is meant to catch going forward. See
+`odd/tasks/multi-harness-delivery.md` for the full investigation.
+
+### Supported harnesses (v1)
+
+| Harness | How the kit reaches it |
+|---|---|
+| Claude Code | one `@import` line added to `CLAUDE.md` — Claude Code reads the source file live, nothing to keep in sync |
+| OpenCode | content written into a managed block in `AGENTS.md` |
+| Codex | content written into a managed block in `AGENTS.md` (your own `AGENTS.override.md`, if you have one, always wins and is never touched by this tool) |
+| Pi | content written into a managed block in `AGENTS.md` |
+
+More harnesses can be added later as config entries, not code changes —
+see the task file for what's already been scoped for a future pass
+(Windsurf, Cursor, GitHub Copilot, and others) and why they're not in v1.
 
 ## 3. What happens automatically after that
 
@@ -54,9 +90,14 @@ That's the whole install. No build step, no dependencies.
 
 ## 4. Updating
 
-Pull the latest version into `~/dev-governance-kit` and every project picks
-it up on its next session — nothing to re-point, nothing per-project to
-touch.
+Pull the latest version into `~/dev-governance-kit`.
+
+- **Claude Code** picks it up automatically on its next session — nothing
+  else to do, since it reads the source file live.
+- **OpenCode, Codex, Pi** have the content copied into a managed block in
+  their `AGENTS.md`, so after pulling, re-run the installer
+  (`npx ~/dev-governance-kit/installer --apply --yes`) to refresh it —
+  `--status` first if you want to see what would change before applying.
 
 ## 5. Persona (optional)
 
