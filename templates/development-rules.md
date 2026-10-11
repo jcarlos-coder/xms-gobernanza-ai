@@ -149,7 +149,9 @@
       correction or confirmation tied to a documented incident, a repeated
       violation, or a standing decision. Cascade: persistent cross-session
       memory first (if configured); if unavailable, `FEEDBACK-LEDGER.md`,
-      alongside this file, is the zero-infra mirror (a dated, append-only
+      in this implementation's `live/` folder (not `templates/` — it
+      accumulates real entries over time, it is never a static template),
+      is the zero-infra mirror (a dated, append-only
       ledger — `date | rule | why | scope`, one line per entry) — every
       Profile A save is dual-written there, never instead-of. If both are
       unavailable, do not

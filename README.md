@@ -3,18 +3,26 @@
 Repository: [github.com/jcarlos-coder/xms-gobernanza-ai](https://github.com/jcarlos-coder/xms-gobernanza-ai)
 
 What this repo is: a working set of tools and rules for AI-assisted
-development that replaces improvisation with a system — and the 14 rules in
+development that replaces improvisation with a system — and the 15 rules in
 [`development-rules.md`](./templates/development-rules.md) that tie them
 together.
 
-This repo ships two different kinds of content, and they follow different
+This repo ships three different kinds of content, and they follow different
 rules:
 
-- **`templates/`** — nothing in this folder is a live file. Each one is
-  instantiated on a machine's own governance implementation
-  (`~/.config/shared-agent-rules/` in this setup); live content never flows
-  back into the repo. This is the "one copy per machine, pulled not edited"
-  model `INSTALL.md` describes.
+- **`templates/`** — immutable. Nothing in this folder ever changes after
+  it's instantiated on a machine's own governance implementation
+  (`~/.config/shared-agent-rules/` in this setup); content here is the thing
+  you start from, pulled and overwritten on update, never hand-edited in
+  place, and live content never flows back into the repo. This is the "one
+  copy per machine, pulled not edited" model `INSTALL.md` describes.
+- **`live/`** — seeds for files that mutate with normal operator/system use
+  (e.g. `FEEDBACK-LEDGER.md`, an append-only log that grows as corrections
+  happen). The repo's copy is always an empty starting point — real entries
+  belong only in the machine implementation's own `live/` folder, never
+  here. The distinction from `templates/`: a template is instantiated once
+  and then left alone; a `live/` file is instantiated once and then keeps
+  changing on its own as the system and operator use it.
 - **`installer/`** — the one piece of actual tooling in this repo: real
   TypeScript/Node source, with its own dependencies and tests, that runs
   directly from a clone via `npx`. It is not a template, nothing

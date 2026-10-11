@@ -84,9 +84,19 @@ see the task file for what's already been scoped for a future pass
   agent reads on demand (when it actually runs E2E tests, or if it needs the
   full rationale behind a rule) — you don't need to read them to start, but
   they're there if a rule's "why" isn't obvious.
-- `templates/FEEDBACK-LEDGER.md` fills in on its own over time, as a
-  plain-text record of corrections the team gives the agent that are worth
-  remembering across every project, not just one.
+- **`live/` holds files that mutate with normal use, not templates.** Unlike
+  `templates/`, a `live/` file is seeded once and then keeps changing on its
+  own — `FEEDBACK-LEDGER.md` is the current example: a plain-text,
+  append-only record of corrections the agent is given, written to over
+  time, never a static starting point. Seed it once into your
+  implementation folder (`cp live/FEEDBACK-LEDGER.md
+  ~/.config/shared-agent-rules/live/FEEDBACK-LEDGER.md` in this setup,
+  creating the directory first) — after that, never overwrite it, only let
+  the agent append. (A future version of the installer may do this seeding
+  automatically on first run, since it's the same "only if missing, never
+  clobber" shape as the rest of what it manages — see
+  `odd/tasks/multi-harness-delivery.md` for that as a flagged follow-up,
+  not yet built.)
 
 ## 4. Updating
 
