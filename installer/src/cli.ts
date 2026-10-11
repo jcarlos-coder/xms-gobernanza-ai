@@ -2,10 +2,11 @@ import { intro, outro, multiselect, confirm, spinner, note, log, isCancel, cance
 import { loadDeliveryConfig } from "./config.ts";
 import { checkAll, type PairResult } from "./status.ts";
 import { applyPair } from "./engine.ts";
+import { resolveAbsolute } from "./paths.ts";
 
 const DEFAULT_CONFIG_PATH = "~/.config/shared-agent-rules/delivery.yaml";
 
-function parseArgs(argv: string[]) {
+export function parseArgs(argv: string[]) {
   const args = { config: DEFAULT_CONFIG_PATH, status: false, apply: false, all: false, yes: false };
   for (const arg of argv) {
     if (arg === "--status") args.status = true;
@@ -14,6 +15,10 @@ function parseArgs(argv: string[]) {
     else if (arg === "--yes" || arg === "-y") args.yes = true;
     else if (arg.startsWith("--config=")) args.config = arg.slice("--config=".length);
   }
+  // fs.readFile never expands `~` itself (only a shell does that) — resolve
+  // here once so every caller of args.config gets a real, absolute path,
+  // whether it came from DEFAULT_CONFIG_PATH or an explicit --config= flag.
+  args.config = resolveAbsolute(args.config);
   return args;
 }
 
@@ -128,7 +133,10 @@ async function runInteractive(argv: ReturnType<typeof parseArgs>) {
   outro("Done. Run again anytime to check status or repair drift.");
 }
 
-async function main() {
+// Exported, not auto-invoked: importing this module (e.g. from a test, to
+// exercise parseArgs) must never trigger a live run. Only bin.js — the
+// actual executable entry point — calls main().
+export async function main() {
   const argv = parseArgs(process.argv.slice(2));
   if (argv.status || argv.apply) {
     await runHeadless(argv);
@@ -136,8 +144,3 @@ async function main() {
     await runInteractive(argv);
   }
 }
-
-main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err);
-  process.exitCode = 1;
-});

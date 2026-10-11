@@ -6,4 +6,8 @@
 // dist/esm/api/index.d.mts) is used instead of a hand-rolled loader hook.
 import { tsImport } from "tsx/esm/api";
 
-await tsImport("./src/cli.ts", import.meta.url);
+const { main } = await tsImport("./src/cli.ts", import.meta.url);
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : err);
+  process.exitCode = 1;
+});
