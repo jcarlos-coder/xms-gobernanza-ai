@@ -185,3 +185,18 @@
     team's normal PR/review process like any other change. If a task seems
     to require one of these, stop and ask, naming exactly what you'd change
     and why.
+
+15. **Write canonical artifacts in English; converse in the operator's
+    language.** Code, comments, identifiers, prompts, configuration,
+    canonical documentation (context/roadmap/changelog), architecture
+    files, and voice/prompt catalogs are written in English — they are
+    consumed by agents, tools, and any future contributor. Session
+    summaries, operator reports, support notes, and non-canonical
+    evidence reports are written in the operator's language. Product
+    content (SEO copy, narration registers, CTAs, UI strings, and TTS
+    instructs defining a voice that speaks that language) stays in the
+    product's language. A runtime-level contract does not replace this
+    rule — codify language policy here so it survives the session.
+    - No retroactive rewrites: new work in English from the policy date;
+      convert-on-touch (a file edited for another reason migrates its
+      comments/docstrings in the same work unit); no big-bang translation.

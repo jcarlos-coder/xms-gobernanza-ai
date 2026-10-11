@@ -1,21 +1,22 @@
 # Multi-harness delivery config — see odd/tasks/multi-harness-delivery.md
 # for the full design rationale (strategy table, marker scheme, path rules).
 #
-# This is a TEMPLATE, consistent with the rest of this repo (README: "Every
-# file in this repo is a template — nothing here is a live file"). Paths use
-# `~` so the file stays portable across machines; the installer resolves
-# `~` against the real home directory at run time (see src/paths.ts) and,
-# on Windows, writes the one path string it ever emits (Claude Code's
-# `@import` line) as a fully resolved absolute path instead.
+# This is a TEMPLATE, consistent with this repo's `templates/` folder
+# (nothing here is a live file — see README.md for the templates-vs-tooling
+# split). Paths use `~` so the file stays portable across machines; the
+# installer resolves `~` against the real home directory at run time (see
+# src/paths.ts) and, on Windows, writes the one path string it ever emits
+# (Claude Code's `@import` line) as a fully resolved absolute path instead.
 #
 # The live, machine-specific copy of this file belongs in the governance
 # IMPLEMENTATION folder (this setup: ~/.config/shared-agent-rules/), the
 # same repo-vs-implementation split already used for development-rules.md
-# and the persona layer. Copy this template there to start.
+# and the persona layer. That implementation folder mirrors this repo's
+# own `templates/` subfolder — copy this template there to start.
 
 kits:
   development-rules:
-    source: ~/.config/shared-agent-rules/development-rules.md
+    source: ~/.config/shared-agent-rules/templates/development-rules.md
 
 targets:
   claude-code:
